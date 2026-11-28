@@ -15,6 +15,7 @@ html {
     scroll-behavior: smooth;
     /* Prevents accidental horizontal scrollbars WITHOUT breaking position: sticky */
     overflow-x: clip;
+    background-color: floralwhite;
 }
 
 body {
