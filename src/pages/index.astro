@@ -1,42 +1,76 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
-<div>
-    <section>
-        <h2>Hi, I'm Jae</h2>
-        <p>
-             I'm a software engineer. While I have full-stack software development experience, my interests tend to be backend-focussed.
-        </p>
-        <p>
-            In my free time, you can find me playing pick-up sports galore like ultimate frisbee and basketball.
-        </p>
-    </section>
-    <section>
-        <h2>Projects</h2>
-        <h3>Active</h3>
-        <ul>
-            <li>Basketball Reference</li>
-            <li>Notes</li>
-            <li>DraftKings Client</li>
-        </ul>
-        <h3>Archived</h3>
-        <ul>
-            https://github.com/jaebradley/nba-cli
-        </ul>
-        <ul>Uber CLI</ul>
-        <ul></ul>
-    </section>
-    <section>
-        <h2>Job History Timeline</h2>
-    </section>
-    <menu>
-        <ul>
-            <li>
-                <a href="https://www.linkedin.com/in/jaebradley/">LinkedIn</a>
-            </li>
-            <li>
-                <a href="https://github.com/jaebradley">GitHub</a>
-            </li>
-        </ul>
-    </menu>
-</div>
+<style>
+    div.about-me {
+        display: grid;
+        grid-template-columns: 0.25fr 1fr 0.25fr;
+        grid-template-rows: repeat(3, minmax(40px, auto));
+        grid-template-areas:
+        ". a ."
+        ". b ."
+        ". c. ";
+        grid-gap: 10px;
+    }
+
+    #personal-description {
+        grid-area: a;
+    }
+
+    #projects {
+        grid-area: b;
+    }
+
+    #contact-information {
+        grid-area: c;
+    }
+</style>
+
+<BaseLayout>
+    <div class="about-me">
+        <section id="personal-description">
+            <h2>Hi, I'm Jae</h2>
+            <p>
+                I'm a software engineer. While I have full-stack software development experience, my interests tend to
+                be
+                backend-focussed.
+            </p>
+            <p>
+                In my free time, you can find me playing pick-up sports galore like ultimate frisbee and basketball.
+            </p>
+        </section>
+        <section id="projects">
+            <h2>Projects</h2>
+                <section>
+                    <h3>Active</h3>
+                    <ul>
+                        <li>Basketball Reference</li>
+                        <li>Notes</li>
+                        <li>DraftKings Client</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Archived</h3>
+                    <ul>
+                        <li>
+                            <a href="https://github.com/jaebradley/nba-cli" target="_blank">NBA CLI</a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/jaebradley/uber-cli" target="_blank">Uber CLI</a>
+                        </li>
+                    </ul>
+                </section>
+        </section>
+        <section id="contact-information">
+            <h2>Contact</h2>
+            <menu>
+                <li>
+                    <a href="https://www.linkedin.com/in/jaebradley/">LinkedIn</a>
+                </li>
+                <li>
+                    <a href="https://github.com/jaebradley">GitHub</a>
+                </li>
+            </menu>
+        </section>
+    </div>
+</BaseLayout>
