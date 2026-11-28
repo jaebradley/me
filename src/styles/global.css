@@ -1,0 +1,52 @@
+/* Predictable sizing so padding/borders never cause horizontal overflow */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    /* Respect user browser font settings (defaults to 16px) */
+    font-size: 100%;
+    /* Prevent mobile browsers (iOS Safari) from inflating font sizes on orientation change */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Enables smooth anchor jumps (such as your resume timeline dots) */
+    scroll-behavior: smooth;
+    /* Prevents accidental horizontal scrollbars WITHOUT breaking position: sticky */
+    overflow-x: clip;
+    background-color: floralwhite;
+}
+
+body {
+    margin: 0;
+    /* Ensures full-screen height on mobile while accounting for dynamic browser address bars */
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* Sticky-footer layout pattern so footers stay at the bottom of short pages */
+    display: flex;
+    flex-direction: column;
+    /* Zero-latency native font stack and readable defaults */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    color: #0f172a;
+    background-color: #f8fafc;
+    /* Smooth font rendering on macOS/iOS */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Keeps responsive media from overflowing mobile viewports */
+img,
+picture,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+/* Respect user OS accessibility preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
