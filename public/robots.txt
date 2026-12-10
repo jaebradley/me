@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://https://jaebradley.github.io/me/sitemap-index.xml
+Sitemap: https://jaebradley.github.io/me/sitemap-index.xml
