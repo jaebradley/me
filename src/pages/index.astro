@@ -1,76 +1,132 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
 ---
 <style>
-    div.about-me {
-        display: grid;
-        grid-template-columns: 0.25fr 1fr 0.25fr;
-        grid-template-rows: repeat(3, minmax(40px, auto));
-        grid-template-areas:
-        ". a ."
-        ". b ."
-        ". c. ";
-        grid-gap: 10px;
+    //div.about-me {
+    //    display: grid;
+    //    grid-template-columns: 0.25fr 1fr 0.25fr;
+    //    grid-template-rows: repeat(3, minmax(10rem, auto));
+    //    grid-template-areas:
+    //    ". a ."
+    //    ". b .";
+    //    grid-gap: 10px;
+    //}
+    //
+    //#personal-description {
+    //    grid-area: a;
+    //}
+    //
+    //#projects {
+    //    grid-area: b;
+    //}
+
+    .about-me {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2rem, 4vw, 3rem);
     }
 
-    #personal-description {
-        grid-area: a;
+    @media (min-width: 72rem) {
+        .about-me {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+            align-items: start;
+            gap: clamp(2rem, 4vw, 4rem);
+        }
     }
 
-    #projects {
-        grid-area: b;
+    /* Long URLs in descriptions must not blow out narrow viewports */
+    p, li { overflow-wrap: break-word; }
+
+    /* Windows High Contrast overrides your colors; make sure the badge survives */
+    @media (forced-colors: active) {
+        .badge { border-color: CanvasText; }
     }
 
-    #contact-information {
-        grid-area: c;
+    /* Printing a personal site to PDF is a normal thing recruiters do */
+    @media print {
+        :root { color-scheme: light; }
+        html, body { background: #fff; color: #000; }
+        .site-footer, .theme-toggle { display: none; }
+        a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+        h1, h2, h3 { break-after: avoid; }
+        li { break-inside: avoid; }
+    }
+
+    .project-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        margin-inline-start: 0.5em;
+        padding: 0.1em 0.55em;
+        border-radius: 999px;
+        color: light-dark(#4b5563, #9ca3af);
+        background-color: light-dark(#f3f4f6, #21262d);
+        border: 1px solid light-dark(#d1d5db, #3d444d);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        vertical-align: 0.1em;
     }
 </style>
 
 <BaseLayout>
     <div class="about-me">
         <section id="personal-description">
-            <h2>Hi, I'm Jae</h2>
+            <h1>Hi, I'm Jae</h1>
             <p>
-                I'm a software engineer. While I have full-stack software development experience, my interests tend to
-                be
-                backend-focussed.
+                I'm a software engineer with more than a decade of production experience.
+                I've worked in a variety of full-stack roles, but gravitate towards backend projects.
+                I'm currently operating as a software consultant helping teams design, build, and refine their software.
             </p>
             <p>
-                In my free time, you can find me playing pick-up sports galore like ultimate frisbee and basketball.
+                I'm an avid casual sports enthusiast; you can find me hucking discs in pickup ultimate frisbee games or chucking three-pointers on a basketball court.
+                In my free time, I work on sports-adjacent open-source projects and terminal-native tools.
             </p>
         </section>
         <section id="projects">
             <h2>Projects</h2>
-                <section>
-                    <h3>Active</h3>
-                    <ul>
-                        <li>Basketball Reference</li>
-                        <li>Notes</li>
-                        <li>DraftKings Client</li>
-                    </ul>
-                </section>
-                <section>
-                    <h3>Archived</h3>
-                    <ul>
-                        <li>
-                            <a href="https://github.com/jaebradley/nba-cli" target="_blank">NBA CLI</a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/jaebradley/uber-cli" target="_blank">Uber CLI</a>
-                        </li>
-                    </ul>
-                </section>
-        </section>
-        <section id="contact-information">
-            <h2>Contact</h2>
-            <menu>
+
+            <ul>
                 <li>
-                    <a href="https://www.linkedin.com/in/jaebradley/">LinkedIn</a>
+                    <section>
+                        <h3 class="project-title"><a href="https://jaebradley.github.io/basketball_reference_web_scraper/" target="_blank">Basketball Reference Web Scraper</a></h3>
+                        <p>Open-source Python client for scraping NBA statistics, play-by-play data, and contract information from <a href="https://www.basketball-reference.com" target="_blank">Basketball Reference</a>.</p>
+                    </section>
                 </li>
                 <li>
-                    <a href="https://github.com/jaebradley">GitHub</a>
+                    <section>
+                        <h3 class="project-title"><a href="https://jaebradley.github.io/draftkings_client/" target="_blank">DraftKings Client</a></h3>
+                        <p>Open-source Python client for accessing DraftKings' undocumented Daily Fantasy Sports APIs, like contest information and draftable players for a specific contest group.</p>
+                    </section>
                 </li>
-            </menu>
+                <li>
+                    <section>
+                        <h3 class="project-title"><a href="https://github.com/jaebradley/notes" target="_blank">Notes</a></h3>
+                        <p>Personal reference material across technical and non-technical topics</p>
+                    </section>
+                </li>
+                <li>
+                    <section>
+                        <h3 class="project-title"><a href="https://github.com/jaebradley/uber-cli" target="_blank">Uber CLI</a> <span class="badge">Archived</span></h3>
+                        <p>Open-source CLI for checking Uber pickup times and fare estimates directly via the command line</p>
+                    </section>
+                </li>
+                <li>
+                    <section>
+                        <h3 class="project-title"><a href="https://github.com/jaebradley/nba-cli" target="_blank">NBA CLI</a> <span class="badge">Archived</span></h3>
+                        <p>Open-source CLI to see the latest NBA scores directly via the command line</p>
+                    </section>
+                </li>
+            </ul>
         </section>
     </div>
 </BaseLayout>

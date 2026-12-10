@@ -1,52 +1,235 @@
-/* Predictable sizing so padding/borders never cause horizontal overflow */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+
+:root {
+    /* Follow the OS by default. An explicit user choice pins [data-theme]
+       on <html>; every light-dark() call below follows it for free. */
+    color-scheme: light dark;
+
+    /* Raw palette — the only place literal colors are allowed. */
+    --color-bg-light: #f6f8fa;
+    --color-bg-dark: #0d1117;
+    --color-surface-light: #ffffff;
+    --color-surface-dark: #151b23;
+    --color-text-light: #1f2328;
+    --color-text-dark: #e6edf3;
+    --color-muted-light: #59636e;
+    --color-muted-dark: #9198a1;
+    --color-border-light: #d1d9e0;
+    --color-border-dark: #3d444d;
+    --color-accent-light: #0969da;
+    --color-accent-dark: #58a6ff;
+
+    /* Semantic tokens — components only ever read these. */
+    --bg: light-dark(var(--color-bg-light), var(--color-bg-dark));
+    --surface: light-dark(var(--color-surface-light), var(--color-surface-dark));
+    --text: light-dark(var(--color-text-light), var(--color-text-dark));
+    --muted: light-dark(var(--color-muted-light), var(--color-muted-dark));
+    --border: light-dark(var(--color-border-light), var(--color-border-dark));
+    --accent: light-dark(var(--color-accent-light), var(--color-accent-dark));
+    --hover: light-dark(rgb(0 0 0 / 6%), rgb(255 255 255 / 8%));
+
+    /* Layout scale — iPhone (390px) to ultrawide (3440px). */
+    --content-max: 72rem;          /* the frame */
+    --measure: 66ch;               /* the readable line length inside it */
+    --gutter: clamp(1rem, 5vw, 3rem);
+    --tap: 2.75rem;                /* 44px, Apple HIG / Material minimum from https://developer.apple.com/design/human-interface-guidelines/buttons" button "needs a hit region of at least 44×44 pt — in visionOS, 60×60 pt."  */
+    --radius: 0.5rem;
 }
 
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
 html {
-    /* Respect user browser font settings (defaults to 16px) */
     font-size: 100%;
-    /* Prevent mobile browsers (iOS Safari) from inflating font sizes on orientation change */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* Enables smooth anchor jumps (such as your resume timeline dots) */
     scroll-behavior: smooth;
-    /* Prevents accidental horizontal scrollbars WITHOUT breaking position: sticky */
     overflow-x: clip;
-    background-color: floralwhite;
+    /* One background, on <html>, so overscroll never reveals a second color. */
+    background-color: var(--bg);
 }
 
 body {
     margin: 0;
-    /* Ensures full-screen height on mobile while accounting for dynamic browser address bars */
     min-height: 100vh;
     min-height: 100dvh;
-    /* Sticky-footer layout pattern so footers stay at the bottom of short pages */
     display: flex;
     flex-direction: column;
-    /* Zero-latency native font stack and readable defaults */
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
     line-height: 1.6;
-    color: #0f172a;
-    background-color: #f8fafc;
-    /* Smooth font rendering on macOS/iOS */
+    color: var(--text);
+    background-color: var(--bg);
     -webkit-font-smoothing: antialiased;
 }
 
-/* Keeps responsive media from overflowing mobile viewports */
-img,
-picture,
-svg,
-video {
+img, picture, svg, video {
     display: block;
     max-width: 100%;
 }
 
-/* Respect user OS accessibility preferences for reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+/* ==========================================================================
+   Page frame
+   ========================================================================== */
+
+main {
+    flex: 1 0 auto;                               /* sticky footer */
+    max-width: calc(var(--content-max) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 4rem) var(--gutter);
+}
+
+/* Fluid headings: no media queries needed between 320px and 3440px. */
+h1 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); text-wrap: balance; }
+h2 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); text-wrap: balance; }
+h3 { font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem); }
+
+h1, h2, h3 { margin-block: 0 0.5em; line-height: 1.25; }
+
+p {
+    margin-block: 0 1em;
+    max-inline-size: var(--measure);
+    text-wrap: pretty;
+}
+
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+::selection {
+    background-color: var(--accent);
+    color: var(--bg);
+}
+
+.visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   Site footer
+   ========================================================================== */
+
+.site-footer {
+    border-block-start: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    width: 100%;
+    max-width: calc(var(--content-max) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: 0.75rem var(--gutter);
+}
+
+.site-footer__legal { margin: 0; }
+
+.site-footer__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.social-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.social-link,
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    inline-size: var(--tap);
+    block-size: var(--tap);
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+.social-link svg { inline-size: 1.5rem; block-size: 1.5rem; }
+.theme-toggle svg { inline-size: 1.25rem; block-size: 1.25rem; }
+
+.theme-toggle { cursor: pointer; }
+
+@media (hover: hover) {
+    .social-link:hover,
+    .theme-toggle:hover {
+        color: var(--text);
+        background-color: var(--hover);
     }
+}
+
+/* Only one of the two icons is ever shown; state comes from CSS, not JS. */
+.theme-toggle .icon-sun { display: none; }
+
+@media (prefers-color-scheme: dark) {
+    .theme-toggle .icon-sun  { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+}
+
+:root[data-theme="light"] .theme-toggle .icon-sun  { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+:root[data-theme="dark"]  .theme-toggle .icon-sun  { display: block; }
+:root[data-theme="dark"]  .theme-toggle .icon-moon { display: none; }
+
+/* Without JS the button can't do anything, so don't ship a dead control. */
+html:not(.js) .theme-toggle { display: none; }
+
+/* ==========================================================================
+   Narrow screens & motion
+   ========================================================================== */
+
+@media (max-width: 30rem) {
+    .site-footer__inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+@media (scripting: none) {
+    .theme-toggle { display: none; }
 }
