@@ -8,7 +8,7 @@
     color-scheme: light dark;
 
     /* Raw palette — the only place literal colors are allowed. */
-    --color-bg-light: #f6f8fa;
+    --color-bg-light: #f7f5f0;
     --color-bg-dark: #0d1117;
     --color-surface-light: #ffffff;
     --color-surface-dark: #151b23;
