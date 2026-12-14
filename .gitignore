@@ -24,3 +24,7 @@ yarn-error.log*
 
 # Astro
 .astro/*
+
+# Cloudflare
+.wrangler/*
+dist-checkm/*

@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "me",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    { "pattern": "jae.software", "custom_domain": true }
+  ],
+  "workers_dev": false
+}
