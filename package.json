@@ -5,7 +5,7 @@
   "homepage": "https://github.com/jaebradley/me#readme",
   "scripts": {
     "build": "npm run check && npx astro build",
-    "check": "tsc --noEmit --runExternalCode",
+    "check": "npx astro sync && npx tsc --noEmit --runExternalCode",
     "dev": "npx astro dev",
     "deploy": "npm run build && npx wrangler deploy",
     "preview": "npx astro preview"
