@@ -20,11 +20,15 @@ yarn-debug.log*
 yarn-error.log*
 
 # JetBrains
-.idea/*
+.idea/
 
 # Astro
-.astro/*
+.astro/
 
 # Cloudflare
-.wrangler/*
-dist-checkm/*
+.wrangler/
+dist-checkm/
+
+# Playwright
+test-results/
+playwright-report/
