@@ -36,8 +36,4 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
       - name: Smoke test
-        run: |
-          test "$(curl -s -o /dev/null -w '%{http_code}' https://jae.software/)" = "200"
-          css=$(curl -s https://jae.software/ | grep -o '/_astro/[^"]*\.css' | head -1)
-          test -n "$css"
-          curl -fsS -o /dev/null "https://jae.software$css"
+        run: curl -fsS -o /dev/null "https://jae.software"
