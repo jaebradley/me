@@ -35,5 +35,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
-      - name: Smoke test
-        run: curl -fsS -o /dev/null "https://jae.software"
+      - name: End-to-end tests
+        run: npm run tests:e2e
